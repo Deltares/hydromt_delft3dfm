@@ -37,9 +37,8 @@ dependencies = [
 	"shapely>=2.1.2",
     #scipy>=1.13.0 is the first version to support numpy 2.0
 	"scipy>=1.13.0",
-    #pyflwdir 0.5.12 fixed river widths computation
-    #TODO: temporary enforce pyflwdir<0.6.0 because of different orderings, fix in https://github.com/Deltares/hydromt_delft3dfm/issues/371
-    "pyflwdir>=0.5.12,<0.6.0",
+    #pyflwdir 0.6.0 has different ordering
+    "pyflwdir>=0.6.0",
     "networkx>=3.5",
     # TODO: temporary pin on affine, to be fixed in https://github.com/Deltares/hydromt_delft3dfm/issues/337
     "affine<3",
@@ -183,7 +182,7 @@ meshkernel = "==8.4.0"
 pyproj = "==3.5.0"
 shapely = "==2.1.2"
 scipy = "==1.13.0"
-pyflwdir = "==0.5.12"
+pyflwdir = "==0.6.0"
 networkx = "==3.5"
 
 # Define features for different Python versions and Hydromt versions
