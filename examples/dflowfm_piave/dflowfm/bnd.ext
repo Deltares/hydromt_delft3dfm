@@ -1,4 +1,4 @@
-# written by HYDROLIB-core 1.6.0
+# written by HYDROLIB-core 1.6.1
 
 [General]
 fileVersion = 3.00
@@ -11,7 +11,7 @@ forcingFile  = boundarycondition1d.bc
 
 [Boundary]
 quantity     = waterlevelbnd
-nodeId       = 1393117.044157_5866704.071640
+nodeId       = 1391540.018037_5858077.577220
 forcingFile  = boundarycondition1d.bc
 
 [Boundary]
@@ -21,7 +21,7 @@ forcingFile  = boundarycondition1d.bc
 
 [Boundary]
 quantity     = waterlevelbnd
-nodeId       = 1391540.018037_5858077.577220
+nodeId       = 1393117.044157_5866704.071640
 forcingFile  = boundarycondition1d.bc
 
 [Meteo]

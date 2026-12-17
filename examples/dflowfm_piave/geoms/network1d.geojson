@@ -3,9 +3,9 @@
 "name": "network1d",
 "crs": { "type": "name", "properties": { "name": "urn:ogc:def:crs:EPSG::3857" } },
 "features": [
-{ "type": "Feature", "properties": { "index": "0" }, "geometry": { "type": "LineString", "coordinates": [ [ 1393117.0, 5866704.099999999627471 ], [ 1386994.5, 5862120.200000000186265 ] ] } },
+{ "type": "Feature", "properties": { "index": "0" }, "geometry": { "type": "LineString", "coordinates": [ [ 1391540.0, 5858077.599999999627471 ], [ 1386345.1, 5859020.700000000186265 ] ] } },
 { "type": "Feature", "properties": { "index": "1" }, "geometry": { "type": "LineString", "coordinates": [ [ 1387829.4, 5866704.099999999627471 ], [ 1386994.5, 5862120.200000000186265 ] ] } },
-{ "type": "Feature", "properties": { "index": "2" }, "geometry": { "type": "LineString", "coordinates": [ [ 1391540.0, 5858077.599999999627471 ], [ 1386345.1, 5859020.700000000186265 ] ] } },
+{ "type": "Feature", "properties": { "index": "2" }, "geometry": { "type": "LineString", "coordinates": [ [ 1393117.0, 5866704.099999999627471 ], [ 1386994.5, 5862120.200000000186265 ] ] } },
 { "type": "Feature", "properties": { "index": "3" }, "geometry": { "type": "LineString", "coordinates": [ [ 1386994.5, 5862120.200000000186265 ], [ 1386648.3, 5861347.599999999627471 ] ] } },
 { "type": "Feature", "properties": { "index": "4" }, "geometry": { "type": "LineString", "coordinates": [ [ 1386648.3, 5861347.599999999627471 ], [ 1386345.1, 5859020.700000000186265 ] ] } },
 { "type": "Feature", "properties": { "index": "5" }, "geometry": { "type": "LineString", "coordinates": [ [ 1386345.1, 5859020.700000000186265 ], [ 1384118.7, 5855518.200000000186265 ] ] } },
