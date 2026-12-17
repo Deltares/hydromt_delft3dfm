@@ -3,6 +3,6 @@
 "name": "culverts",
 "crs": { "type": "name", "properties": { "name": "urn:ogc:def:crs:EPSG::32647" } },
 "features": [
-{ "type": "Feature", "properties": { "rightlevel": 2.5, "length": 1.0, "allowedflowdir": "positive", "branchid": "branch_13", "outletlosscoeff": 0.2, "numlosscoeff": null, "inletlosscoeff": 0.2, "relopening": null, "leftlevel": 2.56, "valveopeningheight": null, "bedfriction": 0.012, "chainage": 331.83172489372555, "losscoeff": null, "id": "culvert_1", "csdefid": "rect_h1.500_w1.500_cyes_point", "valveonoff": 0.0, "type": "culvert", "name": "culvert_1", "bedfrictiontype": "Manning" }, "geometry": { "type": "Point", "coordinates": [ 665186.5, 1525896.2 ] } }
+{ "type": "Feature", "properties": { "branchid": "branch_13", "name": "culvert_1", "chainage": 331.83172489372555, "rightlevel": 2.5, "relopening": null, "valveonoff": 0.0, "numlosscoeff": null, "outletlosscoeff": 0.2, "allowedflowdir": "positive", "bedfriction": 0.012, "type": "culvert", "id": "culvert_1", "losscoeff": null, "length": 1.0, "leftlevel": 2.56, "valveopeningheight": null, "inletlosscoeff": 0.2, "csdefid": "rect_h1.500_w1.500_cyes_point", "bedfrictiontype": "Manning" }, "geometry": { "type": "Point", "coordinates": [ 665186.5, 1525896.2 ] } }
 ]
 }
