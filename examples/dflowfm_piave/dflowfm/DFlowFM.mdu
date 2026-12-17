@@ -1,4 +1,4 @@
-# written by HYDROLIB-core 1.6.0
+# written by HYDROLIB-core 1.7.0
 
 [General]
 fileVersion           = 1.09          # File version. Do not edit this.
@@ -325,7 +325,7 @@ wrimap_chezy                      = 1      # Write chezy values to map file, (1:
 wrimap_turbulence                 = 1      # Write turbulence to map file, (1: yes, 0: no).
 wrimap_rain                       = 0      # Write rainfall rate to map file, (1: yes, 0: no).
 wrimap_wind                       = 1      # Write winds to map file, (1: yes, 0: no).
-wrimap_windstress                 = 0      # Write wind stress to map file (1: yes, 0: no)
+wrimap_windstress                 = 0      # Write wind stress to map file (1: yes, 0: no).
 wrimap_airdensity                 = 0      # Write air density to map file, (1:yes, 0:no).
 wrimap_calibration                = 1      # Write roughness calibration factors to map file.
 wrimap_salinity                   = 1      # Write salinity to map file.
