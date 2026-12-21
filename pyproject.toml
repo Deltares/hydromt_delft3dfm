@@ -124,10 +124,7 @@ filterwarnings = [
 	"error",
     # TODO: fix Pandas4Warning instead of filtering them: https://github.com/Deltares/hydromt_delft3dfm/issues/354
     # pandas.errors.Pandas4Warning does not exist in pandas 2, but since it is built upon DeprecationWarning we can filter on that
-    "ignore:Setting a value on a DataFrame via .at with a key that does not exist in the index is deprecated:DeprecationWarning",
     "ignore:The inplace keyword in GeoDataFrame.reset_index is deprecated:DeprecationWarning",
-    "ignore:The inplace keyword in GeoDataFrame.rename is deprecated:DeprecationWarning",
-    "ignore:The inplace keyword in GeoDataFrame.dropna is deprecated:DeprecationWarning",
     "ignore:The inplace keyword in GeoDataFrame.drop is deprecated:DeprecationWarning",
     # support for pandas 2
     "ignore:__array__ implementation doesn't accept a copy keyword:DeprecationWarning",

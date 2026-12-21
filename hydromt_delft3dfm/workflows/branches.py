@@ -492,17 +492,17 @@ def cleanup_branches(
 
     # check duplicated id
     _branches = branches.copy()
-    _branches.reset_index(drop=True, inplace=True)
+    _branches = _branches.reset_index(drop=True)
     _branches["count"] = (
         _branches.groupby(id_col)[id_col].transform("cumcount").astype(int)
     )
     for bi, b in _branches.iterrows():
         if b["count"] >= 1:
-            _branches.rename(
-                index={bi: b[id_col] + "-" + str(b["count"])}, inplace=True
+            _branches = _branches.rename(
+                index={bi: b[id_col] + "-" + str(b["count"])},
             )
         else:
-            _branches.rename(index={bi: b[id_col]}, inplace=True)
+            _branches = _branches.rename(index={bi: b[id_col]})
     _branches[id_col] = _branches.index
     _branches.index.name = id_col
     branches = _branches.copy()
@@ -877,7 +877,7 @@ def reduce_gdf_precision(gdf: gpd.GeoDataFrame, rounding_precision: int = 8):
 
     if isinstance(gdf.geometry.iloc[0], LineString):
         branches = gdf.copy()
-        for i_branch, branch in enumerate(branches.itertuples()):
+        for i_branch, branch in branches.iterrows():
             points = shapely.wkt.loads(
                 shapely.wkt.dumps(
                     branch.geometry, rounding_precision=rounding_precision
@@ -887,7 +887,7 @@ def reduce_gdf_precision(gdf: gpd.GeoDataFrame, rounding_precision: int = 8):
 
     elif isinstance(gdf.geometry.iloc[0], Point):
         points = gdf.copy()
-        for i_point, point in enumerate(points.itertuples()):
+        for i_point, point in points.iterrows():
             new_point = shapely.wkt.loads(
                 shapely.wkt.dumps(point.geometry, rounding_precision=rounding_precision)
             ).coords[:]
@@ -1075,6 +1075,11 @@ def find_nearest_branch(
                 geometries.at[index, "geometry"] = centroid
 
     # Check for previous data and drop if exist
+    # TODO: this line emits the following warning
+    # Pandas4Warning: The inplace keyword in GeoDataFrame.drop is deprecated and will
+    # be removed in a future version (PDEP-8)
+    # Since `geometries` is not returned, not sure if it is expected that the original
+    # df is altered or not.
     geometries.drop(
         columns=["branch_id", "branch_distance", "branch_offset"],
         inplace=True,
@@ -1083,9 +1088,8 @@ def find_nearest_branch(
 
     # Use nearest_merge to get the nearest branches
     result = nearest_merge(geometries, branches, max_dist=maxdist, columns=["geometry"])
-    result.rename(
+    result = result.rename(
         columns={"index_right": "branch_id", "distance_right": "branch_distance"},
-        inplace=True,
     )
 
     # Select ones that are merged

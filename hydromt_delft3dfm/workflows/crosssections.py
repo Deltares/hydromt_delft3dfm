@@ -8,7 +8,6 @@ import numpy as np
 import pandas as pd
 from shapely.geometry import LineString, Point
 
-# from delft3dfmpy.core import geometry
 from hydromt_delft3dfm.utils.gis_utils import check_gpd_attributes
 from hydromt_delft3dfm.workflows.branches import (
     find_nearest_branch,
@@ -456,7 +455,7 @@ def set_xyz_crosssections(
     # setup failed - drop based on branch_offset that are not snapped
     # to branch (inplace of yz_crosssections) and issue warning
     _old_ids = crosssections.index.to_list()
-    crosssections.dropna(axis=0, inplace=True, subset=["branch_offset"])
+    crosssections = crosssections.dropna(axis=0, subset=["branch_offset"])
     crosssections = crosssections.merge(
         branches[["frictionid", "frictiontype", "frictionvalue"]],
         left_on="branch_id",
@@ -595,7 +594,7 @@ def set_point_crosssections(
     # setup failed - drop based on branch_offset that are not snapped to branch
     # (inplace of yz_crosssections) and issue warning
     _old_ids = crosssections.index.to_list()
-    crosssections.dropna(axis=0, inplace=True, subset=["branch_offset"])
+    crosssections = crosssections.dropna(axis=0, subset=["branch_offset"])
     _new_ids = crosssections.index.to_list()
     if len(_old_ids) != len(_new_ids):
         logger.warning(
@@ -1024,6 +1023,11 @@ def xyzp2xyzl(xyz: pd.DataFrame, sort_by: list = ["x", "y"]) -> gpd.GeoDataFrame
     if xyz is not None:
         yz_index = xyz.index.unique()
         xyz.columns = [c.lower() for c in xyz.columns]
+        # TODO: this line emits the following warning
+        # Pandas4Warning: The inplace keyword in GeoDataFrame.reset_index is deprecated
+        # and will be removed in a future version (PDEP-8)
+        # Since `xyz` is not returned, not sure if it is expected that the original
+        # df is altered or not.
         xyz.reset_index(drop=True, inplace=True)
 
         # sort
