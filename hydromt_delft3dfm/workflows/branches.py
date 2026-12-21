@@ -1075,14 +1075,8 @@ def find_nearest_branch(
                 geometries.at[index, "geometry"] = centroid
 
     # Check for previous data and drop if exist
-    # TODO: this line emits the following warning
-    # Pandas4Warning: The inplace keyword in GeoDataFrame.drop is deprecated and will
-    # be removed in a future version (PDEP-8)
-    # Since `geometries` is not returned, not sure if it is expected that the original
-    # df is altered or not.
-    geometries.drop(
+    geometries = geometries.drop(
         columns=["branch_id", "branch_distance", "branch_offset"],
-        inplace=True,
         errors="ignore",
     )
 

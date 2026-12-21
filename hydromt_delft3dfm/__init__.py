@@ -22,10 +22,8 @@ __all__ = ["DFlowFMModel"]
 #  in `replace` is deprecated and will be removed in a future version"
 #  by avoiding silent downcasting and converting dtypes manually.
 # Setting this option generates a warning since pandas 3.0.0
-#  "Pandas4Warning: future.no_silent_downcasting' is deprecated"
-#  so only do this in pandas 3.
-#  Also be sure to remove this when allowing for pandas 4:
-#  https://github.com/Deltares/hydromt_delft3dfm/issues/354
+#  "Pandas4Warning: future.no_silent_downcasting is deprecated", so only do this
+#  in pandas<3 and make sure to remove this when dropping pandas 2 support.
 pd_version = version("pandas")
 if Version(pd_version) < Version("3.0.0"):
     pd.set_option("future.no_silent_downcasting", True)

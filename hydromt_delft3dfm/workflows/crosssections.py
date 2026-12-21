@@ -1023,12 +1023,7 @@ def xyzp2xyzl(xyz: pd.DataFrame, sort_by: list = ["x", "y"]) -> gpd.GeoDataFrame
     if xyz is not None:
         yz_index = xyz.index.unique()
         xyz.columns = [c.lower() for c in xyz.columns]
-        # TODO: this line emits the following warning
-        # Pandas4Warning: The inplace keyword in GeoDataFrame.reset_index is deprecated
-        # and will be removed in a future version (PDEP-8)
-        # Since `xyz` is not returned, not sure if it is expected that the original
-        # df is altered or not.
-        xyz.reset_index(drop=True, inplace=True)
+        xyz = xyz.reset_index(drop=True)
 
         # sort
         xyz_sorted = xyz.sort_values(by=sort_by)

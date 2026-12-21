@@ -4231,7 +4231,7 @@ packages:
   - hydromt>=1.4.0
   - geopandas>=1.1.0
   - numpy>=2.2.0
-  - pandas>=2.2.2,<4
+  - pandas>=2.2.2
   - xarray>=2024.7.0
   - hydrolib-core>=1.7.0
   - xugrid>=0.15.2
