@@ -20,8 +20,8 @@ dependencies = [
     #numpy>=2.2.0 is oldest supported version in Q4 2026, numpy 2.1 has vulnerability issues
 	"numpy>=2.2.0",
     #pandas>=2.2.2 supports numpy 2: https://github.com/Deltares/dfm_tools/issues/1330
-    #first resolve Pandas4Warning before allowing for pandas 4: https://github.com/Deltares/hydromt_delft3dfm/issues/354
-    "pandas>=2.2.2,<4",
+    #TODO: remove warning filter in __init__.py when dropping pandas 2 support
+    "pandas>=2.2.2",
     #xarray>=2024.7.0 includes fix for numpy v2: https://github.com/pydata/xarray/issues/9179
 	"xarray>=2024.7.0",
     #hydrolib-core>=1.7.0 has new structure file version
@@ -122,13 +122,6 @@ exclude = ["docs", "examples", "envs", "tests", ".github"]
 addopts = "--durations=0"
 filterwarnings = [
 	"error",
-    # TODO: fix Pandas4Warning instead of filtering them: https://github.com/Deltares/hydromt_delft3dfm/issues/354
-    # pandas.errors.Pandas4Warning does not exist in pandas 2, but since it is built upon DeprecationWarning we can filter on that
-    "ignore:Setting a value on a DataFrame via .at with a key that does not exist in the index is deprecated:DeprecationWarning",
-    "ignore:The inplace keyword in GeoDataFrame.reset_index is deprecated:DeprecationWarning",
-    "ignore:The inplace keyword in GeoDataFrame.rename is deprecated:DeprecationWarning",
-    "ignore:The inplace keyword in GeoDataFrame.dropna is deprecated:DeprecationWarning",
-    "ignore:The inplace keyword in GeoDataFrame.drop is deprecated:DeprecationWarning",
     # support for pandas 2
     "ignore:__array__ implementation doesn't accept a copy keyword:DeprecationWarning",
     # TODO: ignore xugrid ugrid infer xy coords UserWarning until https://github.com/Deltares/HYDROLIB-core/issues/577 is fixed

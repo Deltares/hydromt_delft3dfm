@@ -109,7 +109,7 @@ def prepare_1dstructures(
     )
     # setup failed - drop based on branch_offset that are not snapped to branch
     _old_ids = gdf_st.index.to_list()
-    gdf_st.dropna(axis=0, inplace=True, subset=["branch_offset"])
+    gdf_st = gdf_st.dropna(axis=0, subset=["branch_offset"])
     _new_ids = gdf_st.index.to_list()
     if len(_old_ids) != len(_new_ids):
         logger.warning(
