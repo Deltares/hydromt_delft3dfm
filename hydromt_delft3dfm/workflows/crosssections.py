@@ -1023,6 +1023,8 @@ def xyzp2xyzl(xyz: pd.DataFrame, sort_by: list = ["x", "y"]) -> gpd.GeoDataFrame
     if xyz is not None:
         yz_index = xyz.index.unique()
         xyz.columns = [c.lower() for c in xyz.columns]
+        # TODO: I think we can completely drop this line (keep it simple), since
+        #  I could not create a test that failed because this line was commented.
         xyz = xyz.reset_index(drop=True)
 
         # sort
