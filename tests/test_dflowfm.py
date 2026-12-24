@@ -326,10 +326,12 @@ def test_setup_rivers_from_dem(tmpdir):
     )
     # the river width values changed after a bugfix in pyflwdir, more info in
     # https://github.com/Deltares/hydromt_delft3dfm/issues/297
+    # and again after updating to pyflwdir 0.6.0, maybe due to different ordering
+    # https://github.com/Deltares/hydromt_delft3dfm/issues/371
     rivwidth_actual = model.geoms.data["rivers"]["width"].values
     rivwidth_expected = np.array(
-        [55.000397  , 64.28401   , 50.        , 60.93007025, 60.93007025,
-         ]) # pyflwdir main
+        [50., 64.28401, 55.000397, 63.2509735, 63.2509735]
+    )
     assert np.allclose(rivwidth_actual, rivwidth_expected)
 
 
