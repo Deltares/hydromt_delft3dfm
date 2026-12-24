@@ -197,6 +197,9 @@ python = "3.13.*"
 [tool.pixi.feature.py314.dependencies]
 python = "3.14.*"
 
+[tool.pixi.feature.py315.dependencies]
+python = "3.15.*"
+
 [tool.pixi.feature.hydromt_dev.pypi-dependencies]
 # Get the latest version from main
 hydromt = { git = "https://github.com/Deltares/hydromt.git", branch = "main" }
@@ -210,15 +213,16 @@ pandoc = "*"
 
 # Define environments to combine features
 [tool.pixi.environments]
-default = { features = ["py314", "dev", "docs", "test", "examples"] }
+default = { features = ["py315", "dev", "docs", "test", "examples"] }
 
 pypi-311 = { features = ["py311", "dev", "test"]}
 pypi-312 = { features = ["py312", "dev", "test"]}
 pypi-313 = { features = ["py313", "dev", "test"]}
 pypi-314 = { features = ["py314", "dev", "test"]}
+pypi-315 = { features = ["py315", "dev", "test"]}
 
-dev-314 = { features = ["py314", "dev", "test", "hydromt_dev"]}
+dev-315 = { features = ["py315", "dev", "test", "hydromt_dev"]}
 
-hcdev-314= { features = ["py314", "dev", "test", "hydrolibcore_dev"]}
+hcdev-315= { features = ["py315", "dev", "test", "hydrolibcore_dev"]}
 
 py311-mindeps = { features = ["py311", "dev", "test", "minimal"]}
