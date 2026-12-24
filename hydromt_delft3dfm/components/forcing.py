@@ -117,13 +117,14 @@ class DFlowFMForcingComponent(SpatialDatasetsComponent):
             for quantity in forcing_names:
                 # Get the dataframe corresponding to the current variable
                 df = df_ext[df_ext.quantity == quantity]
+                datafiletype = df.datafiletype.iloc[0].lower()
                 if len(df) > 1:
                     raise NotImplementedError(
                         "It is currently not supported to have multiple spatial forcings"
                         " for the same quantity (would be overwritten), so make sure "
                         "there is only one per quantity."
                     )
-                if df.datafiletype.iloc[0] == "netcdf":
+                if datafiletype == "netcdf":
                     datafile = df.datafile.iloc[0]
                     # get the absdir from the model root, mdu dirname and the ext
                     # filename
@@ -132,8 +133,10 @@ class DFlowFMForcingComponent(SpatialDatasetsComponent):
                         self.model.root.path, mdu_dirname, datafile.filepath
                     )
                     da_out = io_utils.read_netcdf_forcing(file_nc, quantity=quantity)
-                else:
+                elif datafiletype == "bcascii":
                     da_out = io_utils.read_timeseries_meteo(df, quantity=quantity)
+                else:
+                    raise TypeError(f"datafiletype={datafiletype} not supported.")
                 # Add to forcing
                 self.set(da_out)
         # TODO lateral
