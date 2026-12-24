@@ -106,14 +106,11 @@ class DFlowFMForcingComponent(SpatialDatasetsComponent):
             )  # TODO extend support to get laterals on nodes #78
             # Add to forcing
             self.set(da_out)
-        # meteo
-        # TODO: the [Meteo] block will be renamed to [Spatial] in the future
-        #  https://github.com/Deltares/HYDROLIB-core/issues/1025. This probably makes
-        #  it straight-forward to distingish between bc-meteo and nc-meteo.
-        if len(ext_model.meteo) > 0:
+        # spatial
+        if len(ext_model.spatial) > 0:
             # meteo can be netcdf or bcAscii, so this if statement splits in these two
             # cases
-            df_ext = pd.DataFrame([f.__dict__ for f in ext_model.meteo])
+            df_ext = pd.DataFrame([f.__dict__ for f in ext_model.spatial])
             # Forcing dataarrays to prepare for each quantity
             forcing_names = np.unique(df_ext.quantity).tolist()
             # Loop over forcing names to build data arrays
@@ -122,19 +119,19 @@ class DFlowFMForcingComponent(SpatialDatasetsComponent):
                 df = df_ext[df_ext.quantity == quantity]
                 if len(df) > 1:
                     raise NotImplementedError(
-                        "It is currently not supported to have multiple meteo forcings"
+                        "It is currently not supported to have multiple spatial forcings"
                         " for the same quantity (would be overwritten), so make sure "
                         "there is only one per quantity."
                     )
-                if df.forcingfiletype.iloc[0] == "netcdf":
-                    forcingfile = df.forcingfile.iloc[0]
+                if df.datafiletype.iloc[0] == "netcdf":
+                    datafile = df.datafile.iloc[0]
                     # get the absdir from the model root, mdu dirname and the ext
                     # filename
                     mdu_dirname = dirname(self.model.mdu._filename)
                     file_nc = join(
-                        self.model.root.path, mdu_dirname, forcingfile.filepath
+                        self.model.root.path, mdu_dirname, datafile.filepath
                     )
-                    da_out = io_utils.read_spatial_forcing(file_nc, quantity=quantity)
+                    da_out = io_utils.read_netcdf_forcing(file_nc, quantity=quantity)
                 else:
                     da_out = io_utils.read_timeseries_meteo(df, quantity=quantity)
                 # Add to forcing
@@ -160,5 +157,5 @@ class DFlowFMForcingComponent(SpatialDatasetsComponent):
         io_utils.write_2dboundary(self.data, savedir, ext_fn=ext_fn)
         io_utils.write_1dlateral(self.data, savedir, ext_fn=ext_fn)
         io_utils.write_timeseries_meteo(self.data, savedir, ext_fn=ext_fn)
-        io_utils.write_spatial_forcing(self.data, savedir, ext_fn=ext_fn)
+        io_utils.write_netcdf_forcing(self.data, savedir, ext_fn=ext_fn)
         self.model.mdu.set("external_forcing.extforcefilenew", ext_fn)

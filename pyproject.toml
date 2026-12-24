@@ -143,8 +143,7 @@ filterwarnings = [
 	# note the use of single quote below to denote "raw" strings in TOML
     'ignore:`InitialField` \(and `\[Initial\]` blocks in inifield files\):DeprecationWarning',
     'ignore:`ParameterField` \(and `\[Parameter\]` blocks in inifield files\):DeprecationWarning',
-    "ignore:`ExtModel.meteo` is deprecated; use `ExtModel.spatial` instead:DeprecationWarning",
-	]
+]
 markers = [
 	"slow: slow tests",
 	"timeout: tests are aborted if they take too much time",

@@ -19,11 +19,11 @@ from hydrolib.core.dflowfm import (
     ForcingModel,
     FrictionModel,
     Lateral,
-    Meteo,
     PolyFile,
     StorageNodeModel,
     StructureModel,
 )
+from hydrolib.core.dflowfm.ext import Spatial
 from hydromt.writers import write_nc
 from shapely.geometry import Point, Polygon
 
@@ -47,8 +47,8 @@ __all__ = [
     "write_2dboundary",
     "read_timeseries_meteo",
     "write_timeseries_meteo",
-    "read_spatial_forcing",
-    "write_spatial_forcing",
+    "read_netcdf_forcing",
+    "write_netcdf_forcing",
 ]
 
 logger = logging.getLogger(f"hydromt.{__name__}")
@@ -664,7 +664,7 @@ def _read_forcing_dataframe(
     # Else not implemented yet
     else:
         raise NotImplementedError(
-            "ForcingFile with several functions for a single variable not implemented."
+            "Forcingblocks with several functions for a single variable not implemented."
             f"Skipping reading forcing for variable {quantity}."
         )
     return data, dims, coords, bc
@@ -1030,7 +1030,7 @@ def write_1dlateral(
     forcing_fn = "lateral1d.bc"
     forcing_model.save(join(savedir, forcing_fn), recurse=True)
 
-    # add forcingfile to ext, note forcing file is called discharge for lateral
+    # add datafile to ext, note datafile is called discharge for lateral
     extdicts = []
     for ext in extdict:
         ext["discharge"] = forcing_fn
@@ -1210,13 +1210,13 @@ def read_timeseries_meteo(df: pd.DataFrame, quantity: str) -> xr.DataArray:
         External and focing values combined into a DataArray for variable quantity.
     """
     # Assume one unique forcing filename (HydroMT writer) and read
-    forcingfile_uniq = df.forcingfile.astype(str).unique()
-    if len(forcingfile_uniq) > 1:
+    datafile_uniq = df.datafile.astype(str).unique()
+    if len(datafile_uniq) > 1:
         raise NotImplementedError(
             "read_timeseries_meteo() does not support more than 1 forcing "
-            f"filename, found: {forcingfile_uniq}."
+            f"filename, found: {datafile_uniq}."
         )
-    forcing = df.forcingfile.iloc[0]
+    forcing = df.datafile.iloc[0]
     df_forcing = pd.DataFrame([f.__dict__ for f in forcing.forcing])
 
     data, dims, coords, bc = _read_forcing_dataframe(
@@ -1271,9 +1271,9 @@ def write_timeseries_meteo(
             bc = da.attrs.copy()
             # Meteo
             ext = dict()
-            ext["forcingfile"] = forcing_fn
+            ext["datafile"] = forcing_fn
             ext["quantity"] = bc["quantity"]
-            ext["forcingFileType"] = "bcAscii"
+            ext["dataFileType"] = "bcAscii"
             # FIXME: hardcoded, decide whether use bcAscii or netcdf in setup
             # Forcing
             bc["name"] = i
@@ -1305,12 +1305,12 @@ def write_timeseries_meteo(
     # write external forcing file
     if ext_fn is not None:
         # write to external forcing file
-        write_ext(extdicts, savedir, ext_fn=ext_fn, block_name="meteo", mode="append")
+        write_ext(extdicts, savedir, ext_fn=ext_fn, block_name="spatial", mode="append")
 
     return forcing_fn, ext_fn
 
 
-def read_spatial_forcing(file_nc: str, quantity: str) -> xr.DataArray:
+def read_netcdf_forcing(file_nc: str, quantity: str) -> xr.DataArray:
     """
     Read spatial (netcdf) datasets with xarray.
 
@@ -1335,11 +1335,11 @@ def read_spatial_forcing(file_nc: str, quantity: str) -> xr.DataArray:
     return da_out
 
 
-def write_spatial_forcing(
+def write_netcdf_forcing(
     forcing: Dict, savedir: str, ext_fn: str = None
 ) -> list[dict]:
     """
-    Write netcdf meteo forcing from forcing dict.
+    Write netcdf spatial forcing from forcing dict.
 
     Note! Forcing files (.nc) are written in this function.
     Furthermore, the external forcing (.ext) file will be extended.
@@ -1355,7 +1355,7 @@ def write_spatial_forcing(
         Path of the external forcing file (.ext) in which this function will append to.
 
     """
-    # filter for 2d meteo
+    # filter for 2d spatial data
     forcing = {key: forcing[key] for key in forcing.keys() if key.startswith("spatial")}
     if len(forcing) == 0:
         return
@@ -1371,9 +1371,9 @@ def write_spatial_forcing(
         da_out = da.copy()
         variable = da.name
         quantity = da.name  # windx/airdensity
-        forcing_fn = f"meteo_{quantity}.nc"
+        forcing_fn = f"spatial_{quantity}.nc"
         forcing_fp = Path(join(savedir, forcing_fn))
-        # TODO: neater support of latlon vs xy, maybe in setup_spatial_forcing() method
+        # TODO: neater support of latlon vs xy, maybe in setup_netcdf_forcing() method
         #  or in hydromt https://github.com/Deltares/hydromt/issues/1457
         # TODO: latlon cannot currently be tested in delft3dfm since networkfile does
         #  not include crs: https://github.com/Deltares/hydromt_delft3dfm/issues/119
@@ -1400,12 +1400,12 @@ def write_spatial_forcing(
             progressbar=True,
         )
 
-        # add forcingfile to ext
+        # add datafile to ext
         ext = dict()
         ext["quantity"] = quantity
         ext["forcingvariablename"] = variable
-        ext["forcingfile"] = forcing_fn
-        ext["forcingfiletype"] = "netcdf"
+        ext["datafile"] = forcing_fn
+        ext["datafiletype"] = "netcdf"
         # only allow linearSpaceTime for spatial forcing writing
         ext["interpolationmethod"] = "linearSpaceTime"
         # TODO: also support operand=add
@@ -1416,7 +1416,7 @@ def write_spatial_forcing(
     # write external forcing file
     if ext_fn is not None:
         # write to external forcing file
-        write_ext(extdicts, savedir, ext_fn=ext_fn, block_name="meteo", mode="append")
+        write_ext(extdicts, savedir, ext_fn=ext_fn, block_name="spatial", mode="append")
 
     return forcing_fn, ext_fn
 
@@ -1441,7 +1441,7 @@ def write_ext(
         filename to the external forcing file.
     block_name: str, optional
         name of the block in the external forcing file. Includes "boundary", "lateral"
-        and "meteo".
+        and "spatial".
     mode: str, optional
         "overwrite" or "append".
         By default, append.
@@ -1465,8 +1465,8 @@ def write_ext(
             ext_model.boundary.append(Boundary(**{**extdicts[i]}))
         elif block_name == "lateral":
             ext_model.lateral.append(Lateral(**extdicts[i]))
-        elif block_name == "meteo":
-            ext_model.meteo.append(Meteo(**{**extdicts[i]}))
+        elif block_name == "spatial":
+            ext_model.spatial.append(Spatial(**{**extdicts[i]}))
         else:
             pass
 

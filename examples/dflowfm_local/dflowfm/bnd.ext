@@ -41,9 +41,8 @@ xCoordinates   = 663197.4913821429 663634.2637682621 662898.6471179562 662500.18
 yCoordinates   = 1525273.2984456269 1524966.7915079996 1524208.1868373717 1524867.1767532704 1525273.2984456269
 discharge      = lateral1d.bc
 
-[Meteo]
+[Spatial]
 quantity        = rainfall_rate               # Name of the quantity. See UM Section C.5.3
-forcingFile     = meteo_boundaryconditions.bc # Name of file containing the forcing for this meteo quantity.
-forcingFileType = bcAscii                     # Type of forcingFile.
+dataFile        = meteo_boundaryconditions.bc # Name of file containing the forcing for this meteo quantity.
+dataFileType    = bcAscii                     # Type of forcingFile.
 operand         = override                    # How this data is combined with previous data for the same quantity (if any).
-
