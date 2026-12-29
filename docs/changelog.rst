@@ -9,6 +9,9 @@ The format is based on `Keep a Changelog`_, and this project adheres to
 UNRELEASED
 ==========
 
+Fixed
+-----
+- Keep intersecting XYZ cross-sections when other profiles miss the branches (`PR #380 <https://github.com/Deltares/hydromt_delft3dfm/pull/380>`_).
 
 v0.4.0 (29 October 2026)
 ========================
