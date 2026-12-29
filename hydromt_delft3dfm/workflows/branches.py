@@ -1035,7 +1035,7 @@ def find_nearest_branch(
         Method to determine the nearest branch. Supports:
         - 'overal': Find the nearest branch based on the geometry's location.
         - 'intersecting': Convert the geometry to a centroid of its intersection
-        points with branches.
+        points with branches. Geometries without an intersection remain unsnapped.
         Default is 'overal'.
     maxdist : float, optional
         Maximum distance threshold for finding the nearest branch. Default is 5.0.
@@ -1058,7 +1058,7 @@ def find_nearest_branch(
     if method not in allowed_methods:
         raise NotImplementedError(f'Method "{method}" not implemented.')
 
-    # Depending on method, modify geometries
+    unmatched = []
     if method == "intersecting":
         # Get the intersection points directly
         for index, geom in geometries.iterrows():
@@ -1073,6 +1073,8 @@ def find_nearest_branch(
                 ]
                 centroid = MultiPoint(intersection_points).centroid
                 geometries.at[index, "geometry"] = centroid
+            else:
+                unmatched.append(index)
 
     # Check for previous data and drop if exist
     geometries.drop(
@@ -1081,8 +1083,14 @@ def find_nearest_branch(
         errors="ignore",
     )
 
-    # Use nearest_merge to get the nearest branches
-    result = nearest_merge(geometries, branches, max_dist=maxdist, columns=["geometry"])
+    # Don't mix unmatched lines with intersection points in nearest_merge.
+    # Keep the original rows so callers can report which profiles were dropped.
+    candidates = geometries.drop(index=unmatched) if unmatched else geometries
+    result = nearest_merge(candidates, branches, max_dist=maxdist, columns=["geometry"])
+    if unmatched:
+        result = geometries.assign(
+            index_right=result["index_right"], distance_right=result["distance_right"]
+        )
     result.rename(
         columns={"index_right": "branch_id", "distance_right": "branch_distance"},
         inplace=True,
